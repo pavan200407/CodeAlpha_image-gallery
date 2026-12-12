@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive image gallery with categories, search, lightbox navigation and themes.">
+  <title>Clickscape — Image Gallery</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Clickscape home"><span class="brand-mark">C</span> Clickscape</a>
+    <p class="tagline">Collect, save and share beautiful moments</p>
+    <nav class="menu" aria-label="Main menu">
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuPanel">☰ Menu</button>
+      <div class="menu-panel" id="menuPanel" hidden>
+        <p class="menu-heading">Appearance</p>
+        <div class="theme-options" role="group" aria-label="Choose color theme">
+          <button class="theme-btn active" data-theme-choice="light" aria-pressed="true">☀ Light</button>
+          <button class="theme-btn" data-theme-choice="dark" aria-pressed="false">☾ Dark</button>
+        </div>
+        <p class="menu-heading menu-heading-spaced">Your collection</p>
+        <button class="menu-action" id="favoritesMenuBtn" type="button">♥ Favorites <span id="favoriteCount">0</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">VISUAL JOURNAL</p>
+      <h1>Explore the gallery</h1>
+      <p class="intro-copy">Discover nature, wildlife, flowers and places through the lens.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Gallery controls">
+      <div class="filters" role="group" aria-label="Filter images">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All <span>20</span></button>
+        <button class="filter-btn" data-filter="nature" aria-pressed="false">Nature</button>
+        <button class="filter-btn" data-filter="wildlife" aria-pressed="false">Wildlife</button>
+        <button class="filter-btn" data-filter="flowers" aria-pressed="false">Flowers</button>
+        <button class="filter-btn" data-filter="architecture" aria-pressed="false">Architecture</button>
+        <button class="filter-btn" data-filter="favorites" aria-pressed="false">♥ Favorites</button>
+      </div>
+      <label class="search-wrap">
+        <span class="sr-only">Search images</span><span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search gallery..." autocomplete="off">
+      </label>
+    </section>
+
+    <p class="results-line" id="resultsLine" aria-live="polite">Showing 20 photographs</p>
+    <section class="gallery" id="gallery" aria-label="Image gallery"></section>
+    <p class="empty-state" id="emptyState" hidden>No photographs found. Try another search or category.</p>
+  </main>
+
+  <footer class="site-footer">Clickscape · Made to celebrate the beauty around us <span aria-hidden="true">✦</span></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true">
+    <button class="lightbox-close" id="closeBtn" aria-label="Close image viewer">×</button>
+    <button class="lightbox-nav prev" id="prevBtn" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption><div><strong id="lightboxTitle"></strong><span id="lightboxCategory"></span></div><span id="lightboxCount"></span></figcaption>
+    </figure>
+    <div class="lightbox-actions" aria-label="Image actions">
+      <button class="action-btn" id="downloadBtn" type="button">↓ Download</button>
+      <button class="action-btn" id="favoriteBtn" type="button" aria-pressed="false">♡ Favorite</button>
+      <button class="action-btn" id="shareBtn" type="button">↗ Share</button>
+    </div>
+    <button class="lightbox-nav next" id="nextBtn" aria-label="Next image">›</button>
+    <p class="lightbox-hint">Use ← → to navigate · Esc to close</p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
